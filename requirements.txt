@@ -1,0 +1,6 @@
+# Standalone BigBend-FinSeg Inference & Tracing Demo (Apache-2.0)
+ultralytics>=8.3.0
+opencv-python-headless>=4.9.0
+numpy>=1.26.0
+pillow>=10.0.0
+torch>=2.1.0

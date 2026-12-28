@@ -1,0 +1,17 @@
+Big Bend Dolphin Project Open Training Mask Dataset — CC-BY-SA 4.0
+==================================================================
+
+Any public dorsal-fin polygon mask annotations and open reference datasets
+published by the Big Bend Dolphin Project are licensed under the Creative
+Commons Attribution-ShareAlike 4.0 International License (CC-BY-SA 4.0):
+
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Source provenance & exclusions:
+- Open training imagery is sourced exclusively from Creative Commons
+  (CC0, CC-BY, CC-BY-SA) Research-Grade observations on iNaturalist and
+  CC0 / CC-BY 4.0 human-observation records on GBIF (Tursiops truncatus),
+  preserving original observer attribution and license metadata.
+- Private contributor photos submitted to dolphins.tomlinson.cx are NEVER
+  included in public Creative Commons dataset releases without explicit
+  contributor permission.

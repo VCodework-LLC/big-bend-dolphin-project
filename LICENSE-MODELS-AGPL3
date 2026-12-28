@@ -1,0 +1,17 @@
+BigBend-FinSeg Model Weights License — GNU AGPL-3.0
+===================================================
+
+The released `BigBend-FinSeg` segmentation model weights (`bigbend_finseg_*.pt`)
+are fine-tuned from Ultralytics YOLOv11n-seg (`yolo11n-seg.pt`), which is
+distributed under the GNU Affero General Public License v3.0 (AGPL-3.0).
+
+Accordingly, all `BigBend-FinSeg` YOLOv11n-seg model weights released by the
+Big Bend Dolphin Project / VCodeworks LLC are licensed under the GNU Affero
+General Public License v3.0 (AGPL-3.0):
+
+  https://www.gnu.org/licenses/agpl-3.0.en.html
+
+Upstream model credits:
+- Ultralytics YOLOv11n-seg (AGPL-3.0): https://github.com/ultralytics/ultralytics
+- Meta SAM 2.1 Tiny (Apache-2.0, used for interactive bootstrapping): https://github.com/facebookresearch/sam2
+- Conservation X Labs MiewID v3 (Apache-2.0, used for appearance embeddings): https://huggingface.co/conservationxlabs/miewid-msv3

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.onnx
+*.db
+*.db-wal
+*.db-shm
+.venv/
+venv/
+data/
+runs/
+release_assets/
+.DS_Store
