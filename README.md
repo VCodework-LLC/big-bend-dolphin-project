@@ -42,24 +42,31 @@ Apples-to-apples validation on the same photo-grouped, leak-free **320-image (16
 | **v0 Baseline** | Classical GrabCut + Lab Chroma | — | — | — | — | ~45 ms | Replaced (water/shadow noise) |
 | **`BigBend-FinSeg v1`** | **178** hand-traced masks (`512 px`) | 84.7% *(96.5% on 54-fin v1 val)* | 91.6% | 92.1% | 66.1% | 9.3 ms / img | [Release `v0.1.0-finseg-v1`](https://github.com/VCodework-LLC/big-bend-dolphin-project/releases/tag/v0.1.0-finseg-v1) |
 | **`BigBend-FinSeg v2`** | **1,076** human-verified masks (`1,828` train / `320` val, `640 px`) | **92.9%** *(+8.1 pts)* | **97.4%** *(+5.9 pts)* | **97.0%** *(+5.0 pts)* | **78.5%** *(+12.5 pts)* | **10.8 ms / img** (CPU) | **[Download `v0.2.0-finseg-v2`](https://github.com/VCodework-LLC/big-bend-dolphin-project/releases/tag/v0.2.0-finseg-v2)** |
-| **Stage 3 / v3** | Pose/angle awareness + multi-feature matching | *Planned* | *Planned* | *Planned* | *Planned* | *TBD* | Next milestone |
+| **Stage 3 · 3-View Matcher** | Tight + Canonical + Silhouette fusion + Urian PQ gate | `100.0%` zero-shot BND det. | **97.6% Top-1** | **85.8% mAP** | **91.1% Opp-Side Top-1** | **~0.35 s / fin** | **Live** *(+23.6 pts mAP vs `finFindR`)* |
 
 ### 2. Zero-Shot Head-to-Head Individual Matching Benchmarks (NDD20 Wild Dolphins)
 
-Leave-one-out retrieval evaluated **zero-shot** on unseen North Sea wild bottlenose dolphins (*Tursiops truncatus*, `N=303` fins, `26` multi-sighting individuals, `297` queries) from the **Northumberland Dolphin Dataset 2020 (NDD20)** (Newcastle University, CC-BY-NC-SA 4.0 — non-commercial scientific evaluation only; zero NDD20 images used in training):
+Leave-one-out retrieval evaluated **zero-shot** on unseen North Sea wild bottlenose dolphins (*Tursiops truncatus*, `N=303` fins, `26` multi-sighting individuals, `297` queries) from the **Northumberland Dolphin Dataset 2020 (NDD20)** (Newcastle University, CC-BY-NC-SA 4.0 — non-commercial scientific evaluation only; zero NDD20 images used in training). Official **`finFindR v1.8.3`** (`wildme/wbia-plugin-finfindr`) was evaluated on the exact same `303` images (`0` failures):
 
 - **Zero-shot `BigBend-FinSeg v2` detection rate:** **100.0% (`303/303`)** on unseen *Tursiops truncatus* · **98.4% (`119/121`)** on unseen *Lagenorhynchus albirostris* (white-beaked dolphin).
 
-| Pipeline | Top-1 | Top-5 | mAP | Same-Side Top-1 | Opposite-Side (L↔R) Top-1 | Opposite-Side Top-5 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Whole-Dolphin `MiewID v3` *(Baseline — No FinSeg)* | 95.6% | 98.3% | 72.0% | 93.5% | 81.8% | 91.8% |
-| `BigBend-FinSeg v2` **Pure Silhouette Only** *(Zero Photo/Lighting)* | 88.5% | 95.3% | 61.3% | 83.5% | 75.4% | 86.4% |
-| `BigBend-FinSeg v2` Tight Crop + `MiewID v3` | 97.0% | 98.0% | 85.6% | 97.6% | **91.4%** | **97.1%** |
-| `BigBend-FinSeg v2` Canonical-Aligned `MiewID v3` | **98.0%** | **98.3%** | 84.3% | **98.3%** | 89.6% | 95.0% |
-| **Big Bend Stage 3 · 3-View Fused** *(Tight + Canonical + Silhouette)* | **97.6%** | 98.0% | **85.8%** *(+13.8)* | 97.9% | **91.1%** *(+9.3)* | **96.8%** |
-| **Big Bend Stage 3 · 3-View + Query Expansion** *(Catalog)* | 97.0% | 98.0% | **86.1%** *(+14.1)* | 97.6% | **91.4%** *(+9.6)* | 95.4% |
+| Pipeline | Top-1 | Top-5 | mAP | Same-Side Top-1 | Opposite-Side (L↔R) Top-1 | Opposite-Side Top-5 | Speed |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Legacy **`finFindR v1.8.3`** *(Official R / MXNet)* | 86.9% | 92.3% | 62.2% | 84.9% | 73.6% | 80.7% | 1.27 s / fin |
+| `BigBend-FinSeg v2` **Pure Silhouette Only** *(Zero Photo/Lighting)* | 88.5% | 95.3% | 61.3% | 83.5% | 75.4% | 86.4% | ~0.12 s / fin |
+| Whole-Dolphin `MiewID v3` *(Baseline — No FinSeg)* | 95.6% | 98.3% | 72.0% | 93.5% | 81.8% | 91.8% | ~0.12 s / fin |
+| `BigBend-FinSeg v2` Tight Crop + `MiewID v3` | 97.0% | 98.0% | 85.6% | 97.6% | **91.4%** | **97.1%** | ~0.13 s / fin |
+| `BigBend-FinSeg v2` Canonical-Aligned `MiewID v3` | **98.0%** | **98.3%** | 84.3% | **98.3%** | 89.6% | 95.0% | ~0.13 s / fin |
+| **Big Bend Stage 3 · 3-View Fused** *(Tight + Canonical + Silhouette)* | **97.6%** | 98.0% | **85.8%** *(+23.6 vs finFindR)* | 97.9% | **91.1%** *(+17.5 vs finFindR)* | **96.8%** | **~0.35 s / fin** |
+| **Big Bend Stage 3 · 3-View + Query Expansion** *(Catalog)* | 97.3% | 98.0% | **86.4%** *(+24.2 vs finFindR)* | 97.9% | **91.8%** *(+18.2 vs finFindR)* | **97.1%** | **~0.35 s / fin** |
 
-*(Across all `416` multi-species NDD20 queries including unseen white-beaked dolphins: **mAP jumped `+13.3` pts** (`70.0% → 83.3%`) and **Opposite-Side mAP jumped `+16.6` pts** (`69.6% → 86.2%`). Legacy `finFindR` Docker & Urian `Q1–Q2` steep-angle gated rows will be added next.)*
+#### Urian (2015) Distinctiveness (`D1–D3`) & Automated Photo-Quality Breakdown
+- **D1 (Highly distinctive, `n=197`):** `finFindR` `86.8%` Top-1 / `61.1%` mAP vs. **Big Bend Stage 3 `97.0%` Top-1 / `86.3%` mAP** *(+25.2 pts mAP)*
+- **D2 (Moderately distinctive, `n=66`):** `finFindR` `86.4%` Top-1 / `64.7%` mAP vs. **Big Bend Stage 3 `100.0%` Top-1 / `86.0%` mAP** *(+13.6 pts Top-1, +21.3 pts mAP)*
+- **D3 (Low distinctiveness / clean edge, `n=34`):** `finFindR` `88.2%` Top-1 / `64.0%` mAP vs. **Big Bend Stage 3 `97.1%` Top-1 / `82.1%` mAP** *(+8.9 pts Top-1, +18.1 pts mAP)*
+- **Urian Photo-Quality Gate (local NVIDIA RTX 4080 Super):** `Focus Sharp = True` (`n=289`) achieves **`97.9%` Top-1 / `86.0%` mAP** vs. `87.5%` Top-1 / `78.3%` mAP on blurred shots (`n=8`); `Fin Complete = True` (`n=281`) achieves **`97.9%` Top-1 / `86.3%` mAP** vs. `93.8%` Top-1 / `76.5%` mAP on partially occluded fins (`n=16`).
+- **Multi-species zero-shot (`416` queries including unseen white-beaked dolphins):** mAP jumped **`+13.3` pts** (`70.0% → 83.3%`) and Opposite-Side mAP jumped **`+16.6` pts** (`69.6% → 86.2%`).
+- **Adding 10% `finFindR` to Big Bend Stage 3 produced `+0.0%` lift** across every metric—confirming Stage 3 fully subsumes legacy `finFindR` at **3.6× higher speed**.
 
 See [docs/SCIENCE_AND_BENCHMARK_BLUEPRINT.md](docs/SCIENCE_AND_BENCHMARK_BLUEPRINT.md) for the full scientific methodology and references (`Urian et al. 2015`, `Weideman et al. 2020`, `Thompson et al. finFindR`, `MiewID v3`).
 
