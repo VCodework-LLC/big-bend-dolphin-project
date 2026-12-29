@@ -35,11 +35,14 @@ Most existing open cetacean Photo-ID tools either rely on legacy R/C++/Apache MX
 
 ### 1. Segmentation Model Progression (`BigBend-FinSeg`)
 
+Apples-to-apples validation on the same photo-grouped, leak-free **320-image (160 held-out fin)** evaluation split:
+
 | Version | Training Dataset | Mask Precision | Mask Recall | Mask mAP50 | Mask mAP50-95 | Inference Speed | Status / Weights |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **v0 Baseline** | Classical GrabCut + Lab Chroma | — | — | — | — | ~45 ms | Replaced (water/shadow noise) |
-| **`BigBend-FinSeg v1`** | **178** hand-traced masks (`298` train / `54` val crops & full frames) | **96.5%** | **87.0%** | **91.8%** | **67.0%** | **9.3 ms / img** (CPU) | [Download `v0.1.0-finseg-v1`](https://github.com/VCodework-LLC/big-bend-dolphin-project/releases/tag/v0.1.0-finseg-v1) |
-| **`BigBend-FinSeg v2`** | Expanding toward **500–1,000+** human-verified masks (`1,178` open CC fins pre-traced by v1) | *In Progress* | *In Progress* | *In Progress* | *In Progress* | *TBD* | Human verification underway |
+| **`BigBend-FinSeg v1`** | **178** hand-traced masks (`512 px`) | 84.7% *(96.5% on 54-fin v1 val)* | 91.6% | 92.1% | 66.1% | 9.3 ms / img | [Release `v0.1.0-finseg-v1`](https://github.com/VCodework-LLC/big-bend-dolphin-project/releases/tag/v0.1.0-finseg-v1) |
+| **`BigBend-FinSeg v2`** | **1,076** human-verified masks (`1,828` train / `320` val, `640 px`) | **92.9%** *(+8.1 pts)* | **97.4%** *(+5.9 pts)* | **97.0%** *(+5.0 pts)* | **78.5%** *(+12.5 pts)* | **10.8 ms / img** (CPU) | **[Download `v0.2.0-finseg-v2`](https://github.com/VCodework-LLC/big-bend-dolphin-project/releases/tag/v0.2.0-finseg-v2)** |
+| **Stage 3 / v3** | Pose/angle awareness + multi-feature matching | *Planned* | *Planned* | *Planned* | *Planned* | *TBD* | Next milestone |
 
 ### 2. Upcoming Head-to-Head Individual Matching Benchmarks
 
@@ -56,17 +59,17 @@ See [docs/SCIENCE_AND_BENCHMARK_BLUEPRINT.md](docs/SCIENCE_AND_BENCHMARK_BLUEPRI
 
 ---
 
-## Quickstart (`BigBend-FinSeg v1`)
+## Quickstart (`BigBend-FinSeg v2`)
 
 1. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-2. Download `bigbend_finseg_v1_178fins.pt` from [Releases (`v0.1.0-finseg-v1`)](https://github.com/VCodework-LLC/big-bend-dolphin-project/releases/tag/v0.1.0-finseg-v1).
+2. Download `bigbend_finseg_v2_1076fins.pt` from [Releases (`v0.2.0-finseg-v2`)](https://github.com/VCodework-LLC/big-bend-dolphin-project/releases/tag/v0.2.0-finseg-v2).
 3. Segment and trace any dorsal-fin photo:
    ```bash
    python src/inference_demo.py \
-     --weights bigbend_finseg_v1_178fins.pt \
+     --weights bigbend_finseg_v2_1076fins.pt \
      --image path/to/dolphin_fin.jpg \
      --out traced_fin.jpg
    ```

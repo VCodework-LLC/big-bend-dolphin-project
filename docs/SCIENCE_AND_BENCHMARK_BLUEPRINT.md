@@ -39,8 +39,8 @@ flowchart LR
 
 ### Phase 1 — Research-Grade Segmentation & Tracing
 - [x] **Interactive Apple Pencil + SAM 2.1 Tiny Masking Studio:** Enforce one consistent anatomical baseline (connecting anterior and posterior base bends, stopping cleanly at any waterline).
-- [x] **`BigBend-FinSeg v1` (`YOLOv11n-seg`, 178 gold masks):** Achieved **96.5% Mask Precision, 87.0% Recall, 91.8% Mask mAP50, 67.0% mAP50-95** at **9.3 ms/image** — published on GitHub Releases (`v0.1.0-finseg-v1`).
-- [ ] **`BigBend-FinSeg v2` (500–1,000+ verified masks):** Active-learning expansion across open CC0/CC-BY/CC-BY-SA iNaturalist & GBIF *Tursiops truncatus* observations pre-traced by v1.
+- [x] **`BigBend-FinSeg v1` (`YOLOv11n-seg`, 178 gold masks, 512 px):** Achieved **92.1% Mask mAP50, 66.1% Mask mAP50-95** on the 320-image benchmark split (**91.8% / 67.0%** on v1 val) at **9.3 ms/image** — published on GitHub Releases (`v0.1.0-finseg-v1`).
+- [x] **`BigBend-FinSeg v2` (`YOLOv11n-seg`, 1,076 gold masks, 640 px):** Achieved **92.9% Mask Precision, 97.4% Recall, 97.0% Mask mAP50, 78.5% Mask mAP50-95 (+12.5 pts over v1)** at **10.8 ms/image** on the leak-free photo-grouped 320-image held-out validation set — published on GitHub Releases (`v0.2.0-finseg-v2`).
 - [ ] **Mask-Guided Background Removal for MiewID:** Feed soft-feathered segmented fins into `MiewID` so water glare and waves stop biasing similarity scores.
 
 ### Phase 2 — Peer-Reviewed Matching Upgrades

@@ -21,7 +21,7 @@ from ultralytics import YOLO
 from curvature import mask_to_trace
 
 
-def segment_and_trace(weights_path: str, image_path: str, imgsz: int = 512, conf: float = 0.25):
+def segment_and_trace(weights_path: str, image_path: str, imgsz: int = 640, conf: float = 0.25):
     bgr = cv2.imread(str(image_path))
     if bgr is None or bgr.size == 0:
         raise FileNotFoundError(f"Could not read image: {image_path}")
@@ -46,7 +46,7 @@ def segment_and_trace(weights_path: str, image_path: str, imgsz: int = 512, conf
         largest = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
         mask_u8 = np.where(lbls == largest, 255, 0).astype(np.uint8)
 
-    trace_dict, curv_vec, poly = mask_to_trace(mask_u8, conf=best_conf, method="bigbend_finseg_v1")
+    trace_dict, curv_vec, poly = mask_to_trace(mask_u8, conf=best_conf, method="bigbend_finseg_v2")
     return bgr, mask_u8, trace_dict, curv_vec
 
 
@@ -81,7 +81,7 @@ def main():
     ap.add_argument("--image", required=True, help="Input dolphin dorsal-fin photo")
     ap.add_argument("--out", default="traced_fin.jpg", help="Output overlay image path")
     ap.add_argument("--json", default="", help="Optional path to save trace JSON + 128-dim curvature vector")
-    ap.add_argument("--imgsz", type=int, default=512)
+    ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--conf", type=float, default=0.25)
     args = ap.parse_args()
 
