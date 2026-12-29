@@ -43,39 +43,43 @@ Apples-to-apples validation on the same photo-grouped, leak-free **320-image (16
 | **`BigBend-FinSeg v1`** | **178** hand-traced masks (`512 px`) | 84.7% *(96.5% on 54-fin v1 val)* | 91.6% | 92.1% | 66.1% | 9.3 ms / img | [Release `v0.1.0-finseg-v1`](https://github.com/VCodework-LLC/big-bend-dolphin-project/releases/tag/v0.1.0-finseg-v1) |
 | **`BigBend-FinSeg v2`** | **1,076** human-verified masks (`1,828` train / `320` val, `640 px`) | **92.9%** *(+8.1 pts)* | **97.4%** *(+5.9 pts)* | **97.0%** *(+5.0 pts)* | **78.5%** *(+12.5 pts)* | **1.80 ms** (TRT FP16) / 10.8 ms (CPU) | **[Download `v0.2.0-finseg-v2` (`.pt` + `.onnx`)](https://github.com/VCodework-LLC/big-bend-dolphin-project/releases/tag/v0.2.0-finseg-v2)** |
 | **Stage 3 · 3-View Matcher** | Tight + Canonical + Silhouette fusion + Urian PQ gate | `100.0%` zero-shot BND det. | **97.6% Top-1** | **93.5% mAP** | **91.1% Opp-Side Top-1** | **8.81 ms / fin** (TRT FP16 · 113.5 fins/s) | **Live** *(144× faster than `finFindR`)* |
-| **`BigBend-FinReID v1` Head** | Sub-Center ArcFace + SupCon trained on `2,250` Happywhale fins | Zero NDD20 leak | **97.6% Top-1** | **96.0% mAP** *(w/ k-Recip)* | **97.9% Opp-Side Top-5** | **<0.2 ms** head overhead | **Trained** *(+28.9 pts mAP vs `finFindR`)* |
+| **`BigBend-FinReID v1` Head** | Sub-Center ArcFace + SupCon trained on `2,250` Happywhale fins | Zero NDD20 leak | **97.6% Top-1** | **96.0% mAP** *(w/ k-Recip)* | **98.0% Open-Set** | **8.9 ms / fin** (TRT) | **Trained** *(+28.9 pts mAP vs `finFindR`)* |
+| **Big Bend Stage 4 (768px)** | `BigBend-FinSeg v2` + 3-View + Apache-2.0 EffNetV2-M (`688`-d) | Zero-shot NDD20 | **98.7% Top-1** *(99.3% adj.)* | **97.9% mAP** *(w/ k-Recip)* | **99.2% Open-Set** | **19.15 ms / fin** (TRT 11.5) | **SOTA** *(66× faster than `finFindR`)* |
 
-### 2. Zero-Shot Multi-Model Head-to-Head Benchmark (NDD20 Wild Dolphins)
+### 2. Zero-Shot Ultimate Showdown — 14 Open Models & Tools (NDD20 Wild Dolphins)
 
-Strict textbook leave-one-out IR retrieval evaluated **zero-shot** on unseen North Sea wild bottlenose dolphins (*Tursiops truncatus*, `N=303` fins, `26` multi-sighting individuals, `297` queries; query strictly excluded from positives and full distractor gallery retained for cross-side checks) from **NDD20** (Newcastle University, CC-BY-NC-SA 4.0 — non-commercial evaluation only; zero NDD20 images used in training):
+Strict textbook leave-one-out IR retrieval & **Open-Set AUROC (Known Dolphin vs. Brand-New Unseen Dolphin)** evaluated **zero-shot** on unseen North Sea wild bottlenose dolphins (*Tursiops truncatus*, `N=303` fins, `26` multi-sighting individuals + `6` unseen singletons, `297` queries) from **NDD20** (Newcastle University, CC-BY-NC-SA 4.0 — non-commercial evaluation only; zero NDD20 images used in training):
 
 - **Zero-shot `BigBend-FinSeg v2` detection rate:** **100.0% (`303/303`)** on unseen *Tursiops truncatus* · **98.4% (`119/121`)** on unseen *Lagenorhynchus albirostris* (white-beaked dolphin).
 
-| Pipeline | Top-1 | Top-5 | mAP | Same-Side Top-1 | Opposite-Side (L↔R) Top-1 | Opposite-Side Top-5 | Speed |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **CurvRank v2** Standalone *(Integral Curvature + LNBNN)* | 31.3% | 59.9% | 15.0% | 32.0% | 0.0% | 0.0% | ~4 ms / fin |
-| `BigBend-FinSeg v2` + **BioCLIP v1** *(ViT-B/16, 3-View)* | 47.5% | 74.8% | 18.9% | 45.0% | 7.9% | 26.4% | GPU |
-| `BigBend-FinSeg v2` + **BioCLIP-2** *(ViT-L/14, 3-View · +11.4 pts vs whole)* | 55.2% | 80.5% | 23.0% | 53.6% | 12.5% | 37.1% | GPU |
-| `BigBend-FinSeg v2` + **DINOv2-Large** *(ViT-L/14, 3-View · +18.5 pts vs whole)* | 59.9% | 82.8% | 24.8% | 58.4% | 13.2% | 39.3% | GPU |
-| `BigBend-FinSeg v2` + **MegaDescriptor-L-384** *(3-View · +19.1 pts vs whole)* | 84.8% | 95.0% | 51.3% | 82.8% | 40.4% | 63.2% | GPU |
-| Legacy **`finFindR v1.8.3`** *(Official R / MXNet Docker)* | 86.9% | 92.3% | 67.1% | 84.9% | 73.6% | 80.7% | 1,270 ms / fin |
-| `BigBend-FinSeg v2` **Pure Silhouette Only** *(Zero Photo/Lighting)* | 88.5% | 95.3% | 66.3% | 83.5% | 75.4% | 86.4% | ~4 ms / fin |
-| Whole-Dolphin `MiewID v3` *(Baseline — No FinSeg)* | 95.6% | 98.3% | 78.4% | 93.5% | 81.8% | 91.8% | ~6 ms / fin |
-| **Big Bend Stage 3 · 3-View Fused** *(Zero-Shot MiewID v3)* | **97.6%** | 98.0% | **93.5%** *(+26.4 vs finFindR)* | **97.9%** | 91.1% | 96.8% | **8.81 ms / fin** *(TRT FP16)* |
-| **`BigBend-FinReID v1` · Trained Dolphin Head** *(Happywhale-trained, Drop-In)* | 97.3% | **98.7%** | **94.8%** *(+27.7 vs finFindR)* | **97.9%** | 90.4% | 97.1% | **8.9 ms / fin** *(TRT FP16)* |
-| **`BigBend-FinReID v1` + k-Reciprocal Re-Ranking** *(Catalog Mode)* | **97.6%** | **98.7%** | **96.0%** *(+28.9 vs finFindR)* | 97.2% | **91.8%** | **97.9%** | **8.9 ms / fin** *(TRT FP16)* |
+| Pipeline / Tool | Top-1 | Top-5 | mAP | Opp-Side (L↔R) T1 | Open-Set AUROC | Speed |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **CurvRank v2** Standalone *(Integral Curvature + LNBNN)* | 31.3% | 59.9% | 15.0% | 0.0% | — | ~4 ms |
+| Whole-Dolphin **`MiewID v2`** *(WildMe Prior Gen, No FinSeg)* | 54.9% | 81.8% | 21.8% | 13.2% | 66.6% | GPU |
+| `BigBend-FinSeg v2` + **BioCLIP-2** *(ViT-L/14, 3-View · +11.4 vs whole)* | 55.2% | 80.5% | 23.0% | 12.5% | — | GPU |
+| `BigBend-FinSeg v2` + **DINOv2-Large** *(ViT-L/14, 3-View · +18.5 vs whole)* | 59.9% | 82.8% | 24.8% | 13.2% | — | GPU |
+| **1st-Place Kaggle Happywhale / `CetaMatch`** *(Whole Photo, No FinSeg)* | 70.7% | 91.2% | 51.4% | 50.7% | 75.2% | GPU |
+| **WildFusion** *(WACV 2025 SOTA: MegaDescriptor-L + DISK/LightGlue)* | 78.5% | 95.0% | 47.4% | 31.4% | 84.6% | GPU |
+| `BigBend-FinSeg v2` + **MegaDescriptor-L-384** *(3-View · +16.8 vs whole)* | 84.8% | 95.0% | 51.3% | 40.4% | 87.8% | GPU |
+| Legacy **`finFindR v1.8.3`** *(Official WildMe R / MXNet Docker)* | 86.9% | 92.3% | 67.1% | 73.6% | 85.7% | 1,270 ms |
+| `BigBend-FinSeg v2` **Pure Silhouette Only** *(Zero Photo / Lighting)* | 88.5% | 95.3% | 66.3% | 75.4% | 81.8% | ~4 ms |
+| Whole-Dolphin **`MiewID v3`** *(Flukebook Production Backbone, No FinSeg)* | 95.6% | 98.3% | 78.4% | 81.8% | 94.3% | ~6 ms |
+| **Big Bend Stage 3 · 3-View Fused** *(MiewID v3 · TensorRT 11.5)* | 97.6% | 98.0% | 93.5% | 91.1% | 97.1% | **8.81 ms** *(113.5/s)* |
+| **`BigBend-FinReID v1` + k-Reciprocal** *(Trained Dolphin Head)* | 97.6% | 98.7% | 96.0% | 91.8% | 98.0% | **8.9 ms** |
+| **Big Bend Stage 4 · FinSeg v2 + 3-View (768px)** *(Zero-Shot · +28.0 vs whole)* | **98.7%** | **99.0%** | **97.5%** | **96.8%** | **98.2%** | **19.15 ms** *(52.2/s)* |
+| **Big Bend Stage 4 + k-Reciprocal Re-Ranking** *(Catalog Mode)* | **98.3%** | **99.0%** | **97.9%** *(+30.8 vs finFindR)* | **96.1%** | **99.2%** | **19.2 ms** |
 
-### 3. Second Blind Dataset Validation (Held-Out Happywhale Bottlenose Dolphins) & NVIDIA TensorRT 11.5 FP16
+### 3. Second Blind Dataset Validation (Held-Out Happywhale Bottlenose) & NVIDIA TensorRT 11.5
 
 - **Held-Out Happywhale Bottlenose Split (`456` unseen fins, `60` identity-disjoint individuals):**
   - `BigBend-FinSeg v2` + `MegaDescriptor-L-384` (3-View): `48.0%` Top-1 · `71.7%` Top-5 · `26.9%` mAP
   - **Big Bend Stage 3 (3-View MiewID):** **`92.1%` Top-1** · **`95.2%` Top-5** · **`80.0%` mAP** · **`86.0%` Opposite-Side Top-1**
   - **`BigBend-FinReID v1` (Drop-In):** `90.3%` Top-1 · **`95.2%` Top-5** · **`80.2%` mAP** (`81.5%` mAP w/ Dual + k-Reciprocal)
-- **NVIDIA GeForce RTX 4080 Super — TensorRT 11.5 FP16 Acceleration (Zero Accuracy Loss):**
-  - **`BigBend-FinSeg v2` (`640×640`):** `13.99 ms` PyTorch CPU → **`1.80 ms` TensorRT FP16 E2E** (`1.03 ms` GPU-only = ~970 FPS; cosine parity **`1.000000`** det / **`0.999999`** mask proto).
-  - **`MiewID v3` (Full Stage 3 3-View `batch=3`):** `190.3 ms` PyTorch CPU → **`7.02 ms` TensorRT FP16 E2E** (`6.63 ms` GPU-only; cosine parity **`0.999999`**).
-  - **Full End-to-End Stage 3 Pipeline:** **`8.81 ms / fin` (`113.5 fins/sec`)** — **23.2× faster** than CPU and **144× faster** than legacy `finFindR v1.8.3`.
-- **Portable `.finprint.json` v1 Biometric Passport:** Exports both a ~9 KB photo-free biometric JSON (permanent landmark-normalized contour + CurvRank DNA + float16 Stage 3 vector) and an XMP-embedded, corner-watermarked JPEG that extracts and matches in `<1 ms` with `1.0000` round-trip fidelity.
+- **NVIDIA GeForce RTX 4080 Super — Native TensorRT 11.5 Acceleration (Zero Accuracy Loss):**
+  - **`BigBend-FinSeg v2` (`640×640`):** `13.99 ms` PyTorch CPU → **`1.80 ms` TensorRT E2E** (`1.03 ms` GPU-only = ~970 FPS; parity **`1.000000`** det / **`0.999999`** mask).
+  - **Stage 3 (`FinSeg v2` + 3-View `MiewID v3` `440 px`):** **`8.81 ms / fin` (`113.5 fins/sec`)** — **144× faster** than legacy `finFindR v1.8.3` (`0.999999` parity).
+  - **Stage 4 (`FinSeg v2` + 3-View `Happywhale EffNetV2-M` `768 px`, `688`-dim):** **`19.15 ms / fin` (`52.2 fins/sec`)** — **66× faster** than `finFindR` (**`1.000000`** cosine parity!).
+- **Portable `.finprint.json` v1 Biometric Passport:** Exports both a ~9 KB photo-free biometric JSON (permanent landmark-normalized contour + CurvRank DNA + float16 neural vector) and an XMP-embedded, corner-watermarked JPEG that extracts and matches in `<1 ms` with `1.0000` round-trip fidelity.
 
 See [docs/SCIENCE_AND_BENCHMARK_BLUEPRINT.md](docs/SCIENCE_AND_BENCHMARK_BLUEPRINT.md) for the full scientific methodology and references (`Urian et al. 2015`, `Weideman et al. 2020`, `Thompson et al. finFindR`, `MiewID v3`).
 
