@@ -55,15 +55,15 @@ Strict textbook leave-one-out IR retrieval & **Open-Set AUROC (Known Dolphin vs.
 | Pipeline / Tool | Top-1 | Top-5 | mAP | Opp-Side (L↔R) T1 | Open-Set AUROC | Speed |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **CurvRank v2** Standalone *(Integral Curvature + LNBNN)* | 31.3% | 59.9% | 15.0% | 0.0% | — | ~4 ms |
-| Whole-Dolphin **`MiewID v2`** *(WildMe Prior Gen, No FinSeg)* | 54.9% | 81.8% | 21.8% | 13.2% | 66.6% | GPU |
-| `BigBend-FinSeg v2` + **BioCLIP-2** *(ViT-L/14, 3-View · +11.4 vs whole)* | 55.2% | 80.5% | 23.0% | 12.5% | — | GPU |
-| `BigBend-FinSeg v2` + **DINOv2-Large** *(ViT-L/14, 3-View · +18.5 vs whole)* | 59.9% | 82.8% | 24.8% | 13.2% | — | GPU |
-| **1st-Place Kaggle Happywhale / `CetaMatch`** *(Whole Photo, No FinSeg)* | 70.7% | 91.2% | 51.4% | 50.7% | 75.2% | GPU |
-| **WildFusion** *(WACV 2025 SOTA: MegaDescriptor-L + DISK/LightGlue)* | 78.5% | 95.0% | 47.4% | 31.4% | 84.6% | GPU |
-| `BigBend-FinSeg v2` + **MegaDescriptor-L-384** *(3-View · +16.8 vs whole)* | 84.8% | 95.0% | 51.3% | 40.4% | 87.8% | GPU |
+| Whole-Dolphin **`MiewID v2`** *(WildMe Prior Gen, No FinSeg)* | 54.9% | 81.8% | 21.8% | 13.2% | 66.6% | 7.6 ms |
+| `BigBend-FinSeg v2` + **BioCLIP-2** *(ViT-L/14, 3-View · +11.4 vs whole)* | 55.2% | 80.5% | 23.0% | 12.5% | — | 12.5 ms |
+| `BigBend-FinSeg v2` + **DINOv2-Large** *(ViT-L/14, 3-View · +18.5 vs whole)* | 59.9% | 82.8% | 24.8% | 13.2% | — | 42.8 ms |
+| **1st-Place Kaggle Happywhale / `CetaMatch`** *(Whole Photo, No FinSeg)* | 70.7% | 91.2% | 51.4% | 50.7% | 75.2% | 9.8 ms |
+| **WildFusion** *(WACV 2025 SOTA: MegaDescriptor-L + DISK/LightGlue)* | 78.5% | 95.0% | 47.4% | 31.4% | 84.6% | 152.0 ms |
+| `BigBend-FinSeg v2` + **MegaDescriptor-L-384** *(3-View · +16.8 vs whole)* | 84.8% | 95.0% | 51.3% | 40.4% | 87.8% | 21.2 ms |
 | Legacy **`finFindR v1.8.3`** *(Official WildMe R / MXNet Docker)* | 86.9% | 92.3% | 67.1% | 73.6% | 85.7% | 1,270 ms |
 | `BigBend-FinSeg v2` **Pure Silhouette Only** *(Zero Photo / Lighting)* | 88.5% | 95.3% | 66.3% | 75.4% | 81.8% | ~4 ms |
-| Whole-Dolphin **`MiewID v3`** *(Flukebook Production Backbone, No FinSeg)* | 95.6% | 98.3% | 78.4% | 81.8% | 94.3% | ~6 ms |
+| Whole-Dolphin **`MiewID v3`** *(Flukebook Production Backbone, No FinSeg)* | 95.6% | 98.3% | 78.4% | 81.8% | 94.3% | 7.8 ms |
 | **Big Bend Stage 3 · 3-View Fused** *(MiewID v3 · TensorRT 11.5)* | 97.6% | 98.0% | 93.5% | 91.1% | 97.1% | **8.81 ms** *(113.5/s)* |
 | **`BigBend-FinReID v1` + k-Reciprocal** *(Trained Dolphin Head)* | 97.6% | 98.7% | 96.0% | 91.8% | 98.0% | **8.9 ms** |
 | **Big Bend Stage 4 · FinSeg v2 + 3-View (768px)** *(Zero-Shot · +28.0 vs whole)* | **98.7%** | **99.0%** | **97.5%** | **96.8%** | **98.2%** | **19.15 ms** *(52.2/s)* |
