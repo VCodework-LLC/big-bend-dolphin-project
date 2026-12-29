@@ -44,16 +44,22 @@ Apples-to-apples validation on the same photo-grouped, leak-free **320-image (16
 | **`BigBend-FinSeg v2`** | **1,076** human-verified masks (`1,828` train / `320` val, `640 px`) | **92.9%** *(+8.1 pts)* | **97.4%** *(+5.9 pts)* | **97.0%** *(+5.0 pts)* | **78.5%** *(+12.5 pts)* | **10.8 ms / img** (CPU) | **[Download `v0.2.0-finseg-v2`](https://github.com/VCodework-LLC/big-bend-dolphin-project/releases/tag/v0.2.0-finseg-v2)** |
 | **Stage 3 / v3** | Pose/angle awareness + multi-feature matching | *Planned* | *Planned* | *Planned* | *Planned* | *TBD* | Next milestone |
 
-### 2. Upcoming Head-to-Head Individual Matching Benchmarks
+### 2. Zero-Shot Head-to-Head Individual Matching Benchmarks (NDD20 Wild Dolphins)
 
-Once `BigBend-FinSeg v2` and our Phase 2 multi-feature matcher (CurvRank-style multi-scale integral curvature + `finFindR`-inspired PyTorch trailing-edge strip + masked mirror-invariant `MiewID v3` + Urian et al. 2015 `Q1–Q3` / `D1–D3` stratification) are complete, we will publish reproducible head-to-head results here on held-out multi-sighting *Tursiops truncatus* identities:
+Leave-one-out retrieval evaluated **zero-shot** on unseen North Sea wild bottlenose dolphins (*Tursiops truncatus*, `N=303` fins, `26` multi-sighting individuals, `297` queries) from the **Northumberland Dolphin Dataset 2020 (NDD20)** (Newcastle University, CC-BY-NC-SA 4.0 — non-commercial scientific evaluation only; zero NDD20 images used in training):
 
-| Pipeline | Top-1 | Top-5 | Top-10 | mAP | Notes |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| Raw `MiewID v3` (unmasked baseline) | *Planned* | *Planned* | *Planned* | *Planned* | Full crop without fin mask |
-| Legacy `finFindR` (R/MXNet Docker) | *Planned* | *Planned* | *Planned* | *Planned* | Historical benchmark reference |
-| CurvRank-Style Integral Curvature + LNBNN | *Planned* | *Planned* | *Planned* | *Planned* | Trailing-edge geometry only |
-| **Big Bend Full Hybrid (Ours)** | *Planned* | *Planned* | *Planned* | *Planned* | `BigBend-FinSeg` + Masked MiewID + CurvRank LNBNN + Edge Strip |
+- **Zero-shot `BigBend-FinSeg v2` detection rate:** **100.0% (`303/303`)** on unseen *Tursiops truncatus* · **98.4% (`119/121`)** on unseen *Lagenorhynchus albirostris* (white-beaked dolphin).
+
+| Pipeline | Top-1 | Top-5 | mAP | Same-Side Top-1 | Opposite-Side (L↔R) Top-1 | Opposite-Side Top-5 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Whole-Dolphin `MiewID v3` *(Baseline — No FinSeg)* | 95.6% | 98.3% | 72.0% | 93.5% | 81.8% | 91.8% |
+| `BigBend-FinSeg v2` **Pure Silhouette Only** *(Zero Photo/Lighting)* | 88.5% | 95.3% | 61.3% | 83.5% | 75.4% | 86.4% |
+| `BigBend-FinSeg v2` Tight Crop + `MiewID v3` | 97.0% | 98.0% | 85.6% | 97.6% | **91.4%** | **97.1%** |
+| `BigBend-FinSeg v2` Canonical-Aligned `MiewID v3` | **98.0%** | **98.3%** | 84.3% | **98.3%** | 89.6% | 95.0% |
+| **Big Bend Stage 3 · 3-View Fused** *(Tight + Canonical + Silhouette)* | **97.6%** | 98.0% | **85.8%** *(+13.8)* | 97.9% | **91.1%** *(+9.3)* | **96.8%** |
+| **Big Bend Stage 3 · 3-View + Query Expansion** *(Catalog)* | 97.0% | 98.0% | **86.1%** *(+14.1)* | 97.6% | **91.4%** *(+9.6)* | 95.4% |
+
+*(Across all `416` multi-species NDD20 queries including unseen white-beaked dolphins: **mAP jumped `+13.3` pts** (`70.0% → 83.3%`) and **Opposite-Side mAP jumped `+16.6` pts** (`69.6% → 86.2%`). Legacy `finFindR` Docker & Urian `Q1–Q2` steep-angle gated rows will be added next.)*
 
 See [docs/SCIENCE_AND_BENCHMARK_BLUEPRINT.md](docs/SCIENCE_AND_BENCHMARK_BLUEPRINT.md) for the full scientific methodology and references (`Urian et al. 2015`, `Weideman et al. 2020`, `Thompson et al. finFindR`, `MiewID v3`).
 
